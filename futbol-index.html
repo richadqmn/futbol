@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página de Fútbol</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f3f3f3;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #007B43;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav {
+      background: #004d28;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .editable {
+      border: 1px dashed transparent;
+      padding: 5px;
+    }
+
+    .editable:hover {
+      border: 1px dashed #007B43;
+      background: #f9fff9;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .gallery img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      background: #004d28;
+      color: white;
+      padding: 10px;
+      margin-top: 30px;
+    }
+
+    button {
+      background: #007B43;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #005e31;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="editable" contenteditable="true">⚽ Mi Página de Fútbol</h1>
+    <p class="editable" contenteditable="true">Noticias, jugadores y pasión por el deporte más hermoso del mundo</p>
+  </header>
+
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#">Noticias</a>
+    <a href="#">Equipos</a>
+    <a href="#">Galería</a>
+    <a href="#">Contacto</a>
+  </nav>
+
+  <div class="container">
+    <h2 class="editable" contenteditable="true">Últimas Noticias</h2>
+    <p class="editable" contenteditable="true">
+      El fútbol mundial sigue vibrando con grandes partidos, fichajes sorprendentes y goles espectaculares. 
+      Mantente al día con toda la información de tus equipos y jugadores favoritos.
+    </p>
+
+    <h2 class="editable" contenteditable="true">Galería de Imágenes</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d" alt="fútbol">
+      <img src="https://images.unsplash.com/photo-1604948501466-4e9b87de8a9d" alt="jugadores">
+      <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6" alt="estadio">
+    </div>
+
+    <h2 class="editable" contenteditable="true">Jugadores Destacados</h2>
+    <p class="editable" contenteditable="true">
+      Lionel Messi, Cristiano Ronaldo, Kylian Mbappé y Erling Haaland siguen siendo los referentes del fútbol moderno.
+    </p>
+
+    <button onclick="guardarCambios()">💾 Guardar Cambios</button>
+  </div>
+
+  <footer>
+    <p class="editable" contenteditable="true">© 2025 Mi Sitio de Fútbol - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // Guarda el contenido editable en el almacenamiento local
+    function guardarCambios() {
+      const elementos = document.querySelectorAll('.editable');
+      const data = [];
+      elementos.forEach(el => data.push(el.innerHTML));
+      localStorage.setItem('contenidoFutbol', JSON.stringify(data));
+      alert('✅ Cambios guardados correctamente');
+    }
+
+    // Carga los cambios guardados al iniciar
+    window.onload = function() {
+      const data = JSON.parse(localStorage.getItem('contenidoFutbol'));
+      if (data) {
+        const elementos = document.querySelectorAll('.editable');
+        elementos.forEach((el, i) => el.innerHTML = data[i]);
+      }
+    };
+  </script>
+</body>
+</html>
